@@ -1,0 +1,503 @@
+@import "tailwindcss";
+
+/*
+  Antolibri · place page (bookshop)
+  palette: the client's own logo orange (#ec6906) on warm paper, walnut ink
+  type: Besley (display, 400) + Albert Sans (text 400/500), self-hosted
+  deal: nav-split · footer-visit · colour-band · buttons arrow · offer tall-small · place strip→chapters · type moment name
+  moments: photo-chapters (#scaffali), word-highlight (#chi-siamo)
+*/
+
+@theme {
+  --font-display: "Besley Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Albert Sans Variable", "Segoe UI", system-ui, sans-serif;
+
+  --color-paper: #f7f3ec;
+  --color-paper-2: #ede6da;
+  --color-paper-3: #e3dacb;
+  --color-ink: #2a2622;
+  --color-ink-soft: #3a342f;
+  --color-muted: #524e49;
+  --color-orange: #ec6906;
+  --color-orange-deep: #a94700;
+  --color-on-orange: #1d1206;
+  --color-line: rgb(42 38 34 / 0.14);
+  --color-line-strong: rgb(42 38 34 / 0.32);
+
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-travel: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  /* tokens the kit's moments read (public/assets/moments) */
+  --bg: #f7f3ec;
+  --surface: #ede6da;
+  --ink: #2a2622;
+  --muted: #524e49;
+  --accent: #a94700;
+  --line: rgb(42 38 34 / 0.14);
+  --font-display: "Besley Variable", Georgia, serif;
+  --font-text: "Albert Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --t-small: 14px;
+  --t-lead: clamp(18px, 0.4vw + 16.5px, 20px);
+  --t-h2: clamp(26px, 1.2vw + 20px, 40px);
+  --t-h3: clamp(20px, 0.4vw + 18.5px, 24px);
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --r-md: 0px;
+  --r-lg: 0px;
+
+  --nav: 72px;
+  --nav-h: 72px;
+  --gut: 24px;
+  --padt: 96px;
+  --padb: 72px;
+  --bar: 0px;
+  color-scheme: light;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gut: 48px;
+    --padt: 120px;
+    --padb: 96px;
+  }
+}
+
+/* wide screens: the column grows with the window, the side margins with it */
+@media (min-width: 1280px) {
+  :root {
+    --gut: clamp(64px, 5vw, 120px);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --bar: 76px;
+  }
+}
+
+/* the one column: 1200 wide on the place lines, x 120 to 1320 at 1440 */
+@utility wrap {
+  width: min(100% - 2 * var(--gut), 1760px);
+  margin-inline: auto;
+  position: relative;
+  z-index: 1;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: var(--nav);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--color-paper);
+    font-size: 1rem;
+    line-height: 1.625;
+    font-feature-settings: "kern", "liga";
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-on-orange);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-orange-deep);
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  /* ---------- layout ---------- */
+  .section {
+    position: relative;
+    min-height: calc(var(--h, 1) * 100svh);
+    padding-top: var(--padt);
+    padding-bottom: calc(var(--padb) + var(--bar));
+  }
+
+  @media (max-width: 639px) {
+    .section {
+      min-height: calc(var(--hm, var(--h, 1)) * 100lvh);
+    }
+  }
+
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  @media (max-width: 639px) {
+    .grid-12 {
+      column-gap: 12px;
+    }
+  }
+
+  /* ---------- type ---------- */
+  .t-h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 1.35rem + 2.2vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .t-h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .t-h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .t-lead {
+    font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+    line-height: 1.55;
+  }
+
+  .t-label {
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  .t-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- buttons (look: arrow) ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 0;
+    background: var(--color-orange);
+    color: var(--color-on-orange);
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform 120ms var(--ease-ui),
+      background-color 120ms var(--ease-ui),
+      box-shadow 120ms var(--ease-ui);
+  }
+
+  .btn--ink {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .btn--line {
+    background: transparent;
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  }
+
+  .btn:disabled {
+    cursor: progress;
+    opacity: 0.7;
+  }
+
+  .btn .m-arrow {
+    transition: transform 120ms var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+      transform: translateY(-1px);
+      background: color-mix(in srgb, var(--color-orange) 86%, var(--color-ink));
+      transition-duration: 150ms;
+    }
+
+    .btn--ink:hover {
+      background: color-mix(in srgb, var(--color-ink) 86%, var(--color-paper));
+    }
+
+    .btn--line:hover {
+      background: rgb(42 38 34 / 0.05);
+      box-shadow: inset 0 0 0 1px var(--color-ink);
+    }
+
+    .btn:hover .m-arrow,
+    .m-link:hover .m-arrow {
+      transform: translateX(3px);
+      transition-duration: 150ms;
+    }
+  }
+
+  .btn:active {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: 90ms;
+  }
+
+  /* ---------- links ---------- */
+  .m-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: inherit;
+    text-decoration: none;
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(var(--color-line-strong), var(--color-line-strong));
+    background-size:
+      0% 1px,
+      100% 1px;
+    background-position:
+      100% 100%,
+      0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 120ms var(--ease-ui);
+  }
+
+  .m-link .m-arrow {
+    transition: transform 120ms var(--ease-ui);
+  }
+
+  .m-link:hover,
+  .m-link:focus-visible {
+    background-size:
+      100% 1px,
+      100% 1px;
+    background-position:
+      0 100%,
+      0 100%;
+    transition-duration: 150ms;
+  }
+
+  /* nav and footer words rest bare and draw a line 4px under */
+  .m-word {
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+    transition: color 120ms var(--ease-ui);
+  }
+
+  .m-word::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 120ms var(--ease-ui);
+  }
+
+  .m-word:hover::after,
+  .m-word:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+    transition-duration: 150ms;
+  }
+
+  /* ---------- photographs ---------- */
+  .photo {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-paper-2);
+  }
+
+  .photo > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 400ms var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .m-card:hover .photo > img,
+    a.photo:hover > img,
+    .m-zoom:hover > img {
+      transform: scale(1.03);
+      transition-duration: 600ms;
+    }
+  }
+
+  /* linked card lifts 2px */
+  .m-card {
+    transition: transform 120ms var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .m-card:hover {
+      transform: translateY(-2px);
+      transition-duration: 180ms;
+    }
+  }
+
+  /* ---------- fields ---------- */
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: var(--color-paper);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    transition:
+      border-color 140ms var(--ease-ui),
+      box-shadow 140ms var(--ease-ui);
+  }
+
+  .field::placeholder {
+    color: #8a847d;
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--color-orange-deep);
+    box-shadow: 0 0 0 3px rgb(236 105 6 / 0.25);
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: #b3261e;
+  }
+
+  .field-error {
+    margin-top: 6px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: #9c2018;
+  }
+
+  /* ---------- the one type moment ---------- */
+  .type-moment {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(4.5rem, 1rem + 15.5vw, 15.5rem);
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 16px;
+    top: 12px;
+    z-index: 100;
+    padding: 12px 16px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    transform: translateY(-160%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+}
+
+/* reduced motion: colours still change, nothing travels */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .btn,
+  .btn .m-arrow,
+  .m-link .m-arrow,
+  .m-card,
+  .photo > img,
+  .m-word::after {
+    transition-property: color, background-color, box-shadow, opacity !important;
+  }
+
+  .btn:hover,
+  .btn:active,
+  .m-card:hover {
+    transform: none !important;
+  }
+
+  .m-card:hover .photo > img,
+  a.photo:hover > img {
+    transform: none !important;
+  }
+
+  .m-word::after {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+
+  .m-word:hover::after {
+    opacity: 1;
+  }
+}
+
+/* on the orange band the focus ring takes the ink */
+.closing :focus-visible {
+  outline-color: var(--color-on-orange);
+}
+
+.closing .m-link {
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(rgb(29 18 6 / 0.4), rgb(29 18 6 / 0.4));
+}

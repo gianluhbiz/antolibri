@@ -1,0 +1,48 @@
+{
+ "palettes": [],
+ "types": [],
+ "dealt": [
+  "figtree",
+  "besley",
+  "gabarito"
+ ],
+ "moments": [
+  {
+   "id": "word-highlight",
+   "at": "2026-11-22T12:34:58.841Z",
+   "seed": "98b56666"
+  },
+  {
+   "id": "photo-chapters",
+   "at": "2026-11-22T12:34:58.841Z",
+   "seed": "98b56666"
+  }
+ ],
+ "photos": [
+  {
+   "trade": "books",
+   "draft": true,
+   "lead": "d183",
+   "ids": [
+    "d183",
+    "d184",
+    "c877",
+    "c822"
+   ],
+   "sections": [
+    "hero",
+    "books",
+    "books",
+    "shelves",
+    "paper",
+    "notebook",
+    "hands",
+    "detail",
+    "detail",
+    "writing"
+   ],
+   "seed": "dxn941",
+   "at": "2026-11-22T12:35:35.968Z"
+  }
+ ]
+}

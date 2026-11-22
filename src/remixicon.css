@@ -1,0 +1,20 @@
+/* Remix Icon, only the glyphs this site uses (the full stylesheet is ~100 KB of classes) */
+@font-face {
+  font-family: "remixicon";
+  src: url("./assets/remixicon-subset.woff2") format("woff2");
+  font-display: swap;
+}
+
+[class^="ri-"],
+[class*=" ri-"] {
+  font-family: "remixicon" !important;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ri-external-link-line::before {
+  content: "\ecaf";
+}
