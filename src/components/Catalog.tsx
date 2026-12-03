@@ -175,7 +175,7 @@ export function Catalog({ catalogue }: { catalogue: Catalogue }) {
                   Riprova la ricerca
                   <Arrow />
                 </button>
-                <a className="m-link" href={SITE.catalogueSearchUrl(query || input)} target="_blank" rel="noreferrer">
+                <a className="m-link" href={SITE.catalogueUrl} target="_blank" rel="noreferrer">
                   Apri il catalogo esterno
                   <Arrow />
                 </a>

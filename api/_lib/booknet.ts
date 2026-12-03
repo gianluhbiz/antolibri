@@ -7,7 +7,19 @@
  */
 
 const ORIGIN = 'https://wwx.libriscolastici.shop'
-const TOKEN = process.env.BOOKNET_TOKEN ?? '6TV5OUFJUMK0TWPHTGBQBTQOU'
+/**
+ * BookNet's catalogue token. It rotates: when it expires the catalogue answers "Sessione Scaduta".
+ * A fresh one is in the address bar after opening https://www.libriscolastici.shop/?antolibri in a
+ * browser (wwx.libriscolastici.shop/?TOKEN=...). Set it as BOOKNET_TOKEN in Vercel and redeploy.
+ */
+const TOKEN = process.env.BOOKNET_TOKEN ?? 'OUDB60CAJPRSGI1M4FDPMXWCK'
+
+/** The catalogue refused the token: it expired and must be replaced. */
+export class TokenExpiredError extends Error {
+  constructor() {
+    super('BookNet token expired: set a fresh BOOKNET_TOKEN')
+  }
+}
 const PAGE_SIZE = 8
 const TIMEOUT_MS = 9000
 
@@ -126,7 +138,9 @@ async function getHtml(path: string): Promise<string> {
       },
     })
     if (!res.ok) throw new Error(`catalogue answered ${res.status}`)
-    return await res.text()
+    const html = await res.text()
+    if (/Sessione\s+Scaduta/i.test(html)) throw new TokenExpiredError()
+    return html
   } finally {
     clearTimeout(timer)
   }
@@ -219,13 +233,22 @@ function json(body: unknown, status = 200, cache = 'public, s-maxage=900, stale-
   })
 }
 
+function failure(e: unknown): Response {
+  if (e instanceof TokenExpiredError) {
+    // shows in the Vercel function logs: time to set a fresh BOOKNET_TOKEN
+    console.error(e.message)
+    return json({ error: 'Il catalogo online non è disponibile in questo momento.', code: 'token-expired' }, 503)
+  }
+  return json({ error: 'Il catalogo non risponde.' }, 502)
+}
+
 export async function handleSearch(url: URL): Promise<Response> {
   const q = url.searchParams.get('q') ?? ''
   if (q.trim().length < 2) return json({ error: 'Scrivete almeno due lettere.' }, 400)
   try {
     return json(await searchBooks(q, Number(url.searchParams.get('page') ?? 1)))
-  } catch {
-    return json({ error: 'Il catalogo non risponde.' }, 502)
+  } catch (e) {
+    return failure(e)
   }
 }
 
@@ -236,8 +259,8 @@ export async function handleBook(url: URL): Promise<Response> {
     if (!book) return json({ error: 'Libro non trovato.' }, 404)
     // stock changes during the day: keep it short
     return json(book, 200, 'public, s-maxage=300, stale-while-revalidate=900')
-  } catch {
-    return json({ error: 'Il catalogo non risponde.' }, 502)
+  } catch (e) {
+    return failure(e)
   }
 }
 

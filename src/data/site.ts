@@ -15,10 +15,8 @@ export const SITE = {
   facebook: 'https://www.facebook.com/antolibri',
   mapUrl:
     'https://www.google.com/maps/search/?api=1&query=Antolibri%2C%20Via%20Alessandro%20Volta%2032%2C%2048121%20Ravenna',
-  /** The BookNet catalogue the in-page search reads (also the fallback link). */
-  catalogueUrl: 'https://wwx.libriscolastici.shop/?TOKEN=6TV5OUFJUMK0TWPHTGBQBTQOU',
-  catalogueSearchUrl: (q: string) =>
-    `https://wwx.libriscolastici.shop/search.asp?TOKEN=6TV5OUFJUMK0TWPHTGBQBTQOU&Q=${encodeURIComponent(q)}&Page=1`,
+  /** BookNet's own entry link: it always opens the catalogue with a fresh token */
+  catalogueUrl: 'https://www.libriscolastici.shop/?antolibri',
   /**
    * BookNet's cover server (cartolai.cloud) answers 403 to requests from other sites,
    * so covers are set in type. Set true only if BookNet allows antolibri.it.
