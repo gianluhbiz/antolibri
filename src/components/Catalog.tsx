@@ -26,7 +26,7 @@ export function Catalog({ catalogue }: { catalogue: Catalogue }) {
     typed.current = false
   }, [query])
 
-  // search as you type, once the visitor pauses
+  //  Search as you type, once the visitor pauses.
   useEffect(() => {
     if (!typed.current) return
     const q = input.trim()
